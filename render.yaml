@@ -1,0 +1,53 @@
+# Render blueprint for the internal onboarding system.
+# Deploy with: Render dashboard → New → Blueprint → point at this repo.
+#
+# The disk is the important part: Render's normal filesystem is wiped on every
+# deploy and restart, so without a mounted disk your client records would
+# vanish at the next deploy. The disk below persists them at /var/data.
+
+services:
+  - type: web
+    name: jade2-internal
+    runtime: node
+    plan: starter          # a disk requires a paid instance type
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+
+    disk:
+      name: jade2-internal-data
+      mountPath: /var/data
+      sizeGB: 1
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+
+      # Must match the mounted disk above.
+      - key: DATA_DIR
+        value: /var/data
+      - key: STORAGE_DRIVER
+        value: json
+      - key: ARCHIVE_DELETES
+        value: "true"
+
+      # Render generates this; copy it into the universal backend's
+      # INTERNAL_API_KEY.
+      - key: INTERNAL_API_KEY
+        generateValue: true
+
+      # Copy the universal backend's INTERNAL_SIGNING_SECRET in here.
+      - key: SIGNING_SECRET
+        sync: false
+      - key: SIGNATURE_MAX_AGE_SECONDS
+        value: "300"
+
+      - key: ALLOW_UNAUTHENTICATED_READS
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        value: ""

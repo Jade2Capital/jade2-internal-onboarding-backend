@@ -1,0 +1,25 @@
+{
+  "name": "jade2-internal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jade 2 Capital internal onboarding system — receives client data from the universal backend, stores it, and serves it to internal tools.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke.js",
+    "backup": "node scripts/backup.js",
+    "verify": "node scripts/verify.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "zod": "^3.23.8"
+  },
+  "license": "UNLICENSED"
+}
